@@ -1,0 +1,50 @@
+digraph G {
+  graph [rankdir=LR, nodesep=0.6, ranksep=1.2, bgcolor="white", pad=0.3, fontname="Helvetica"];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#333333", style=dashed, arrowhead=vee];
+
+  subgraph cluster_app {
+    label=<<B>tienda_agricola</B>  (aplicación)>; labeljust=l; style="rounded"; color="#666666"; fontsize=12;
+
+    tests [shape=component, style=filled, fillcolor="#FFF2CC", color="#D6B656", margin="0.25,0.15", label=<
+      <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1">
+      <TR><TD><I>«component»</I></TD></TR>
+      <TR><TD><B>tests</B></TD></TR>
+      <TR><TD> </TD></TR>
+      <TR><TD ALIGN="LEFT">test_productos.py</TD></TR>
+      <TR><TD ALIGN="LEFT">test_factura.py</TD></TR>
+      <TR><TD ALIGN="LEFT">test_cliente.py</TD></TR>
+      </TABLE>>];
+
+    main [shape=component, style=filled, fillcolor="#E1D5E7", color="#9673A6", margin="0.25,0.15", label=<
+      <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1">
+      <TR><TD><I>«component»</I></TD></TR>
+      <TR><TD><B>main.py</B></TD></TR>
+      <TR><TD>(programa de ejemplo / debug)</TD></TR>
+      </TABLE>>];
+
+    modelo [shape=component, style=filled, fillcolor="#DAE8FC", color="#6C8EBF", margin="0.3,0.2", label=<
+      <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1">
+      <TR><TD><I>«component»</I></TD></TR>
+      <TR><TD><B>modelo</B></TD></TR>
+      <TR><TD> </TD></TR>
+      <TR><TD ALIGN="LEFT">producto_control.py</TD></TR>
+      <TR><TD ALIGN="LEFT">control_plagas.py</TD></TR>
+      <TR><TD ALIGN="LEFT">control_fertilizantes.py</TD></TR>
+      <TR><TD ALIGN="LEFT">antibiotico.py</TD></TR>
+      <TR><TD ALIGN="LEFT">factura.py</TD></TR>
+      <TR><TD ALIGN="LEFT">cliente.py</TD></TR>
+      </TABLE>>];
+  }
+
+  unittest [shape=component, style=filled, fillcolor="#F5F5F5", color="#666666", margin="0.25,0.15", label=<
+      <TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1">
+      <TR><TD><I>«library»</I></TD></TR>
+      <TR><TD><B>unittest</B></TD></TR>
+      <TR><TD>(librería estándar de Python)</TD></TR>
+      </TABLE>>];
+
+  tests -> modelo [label="«import»"];
+  main -> modelo [label="«import»"];
+  tests -> unittest [label="«import»"];
+}

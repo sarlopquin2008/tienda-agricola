@@ -1,0 +1,288 @@
+% --------------------------------------------------------------
+% This is all preamble stuff that you don't have to worry about.
+% Head down to where it says "Start here"
+% --------------------------------------------------------------
+ 
+\documentclass[12pt]{article}
+ 
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[spanish]{babel} %Castellanización
+\usepackage[T1]{fontenc} %escribe lo del teclado
+\usepackage[utf8]{inputenc} %Reconoce algunos símbolos
+\usepackage{lmodern} %optimiza algunas fuentes
+\usepackage{graphicx}
+\graphicspath{ {images/} }
+\usepackage{hyperref} % Uso de links
+\usepackage[most]{tcolorbox}
+ 
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+ 
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Pregunta]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+
+\newenvironment{solution}{\begin{proof}[Solución]}{\end{proof}} %It just adds Proof in italics at the beginning of the text given as argument and a white square (Q.E.D. symbol, also known as a tombstone) at the end of it.
+\renewcommand{\qedsymbol}{} % To hide the Q.E.D. symbol altogether, redefine it to be blank:
+
+
+
+
+
+
+%--------------------PARAMETRIZA APARIENCIA DE CODIGO FUENTE ------------------------------------
+\usepackage{listings}
+\usepackage{xcolor}
+%New colors defined below
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+%Code listing style named "mystyle"
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},   commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=true,         
+  breaklines=true,                 
+  captionpos=b,                    
+  keepspaces=true,                 
+  numbers=left,                    
+  numbersep=5pt,                  
+  showspaces=false,                
+  showstringspaces=false,
+  showtabs=false,                  
+  tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+%------------------------------------------------------------------------------------------------
+
+\usepackage{tcolorbox}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    %filecolor=blue,      
+    urlcolor=blue,
+}
+ 
+ 
+% Si la imagen existe en images/ se pone; si no, sale un recuadro para recordar pegarla
+\newcommand{\evidencia}[2]{%
+  \noindent\IfFileExists{images/#1}{\includegraphics[width=\textwidth]{#1}}{%
+    \fbox{\parbox{0.93\textwidth}{\centering\vspace{1.5cm}\textbf{Pegar aquí:} #2\\ \texttt{(guardar como images/\detokenize{#1})}\vspace{1.5cm}}}}}
+\newcommand{\codigo}[1]{\begin{center}\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{#1}\end{center}}
+
+\begin{document}
+ 
+% --------------------------------------------------------------
+%                         Start here
+% --------------------------------------------------------------
+ 
+\title{Programación Orientado a Objetos (Herencia y Relaciones)}
+\author{Nombre: Sara Lopez Quintero\\
+Docente: Alejandro Rodas Vásquez\\
+Universidad Tecnológica de Pereira}
+
+\maketitle
+
+\section*{Introducción}
+Una de las claves para realizar este proyecto es aplicar el concepto de modularidad en la construcción de la Arquitectura de Software que soporta la aplicación.
+
+
+
+
+
+
+
+
+%------------------------------------
+\section{Requerimientos Funcionales}
+\label{requerimientos_funcionales}
+Usted ha sido contratado para realizar un sistema de facturación para una tienda agrícola. Donde cada factura (o Pedido) está compuesto de los productos que serán comprados.\\
+
+Esta tienda solamente maneja Productos de Control (Fertilizantes y Controles de plagas) y medicina para animales de granja, precisamente antibióticos.\\
+
+Los Productos de Control tendrán como características un registro ICA, el nombre del producto y la frecuencia de aplicación (es decir, cada cuanto periodo se aplica el producto.  Cada 15 días, cada 30 días, etc) así como también el valor del producto.  Tenga en cuenta que el Control de Plagas y el Control de Fertilizantes son \textit{un tipo de }Productos de Control, donde el primero tiene como característica un periodo de carencia (es el tiempo legalmente establecido, expresado usualmente en número de días que debe transcurrir entre la última aplicación de un fitosanitario y la cosecha) y el segundo la fecha de la última aplicación de este Producto.\\
+
+Por otro lado, en la tienda se venden antibióticos para bovinos y porcinos donde las características de este producto son: nombre del producto, dosis (entre 400Kg y 600Kg), tipo de animal al que se le puede aplicar (Bovinos, caprinos o porcinos) y precio.\\
+
+Tenga en cuenta que al ser una tienda agrícola los Clientes (con atributos nombre y cédula) son habituales por lo tanto el mismo cliente puede tener dentro de su historial de compras, muchas Pedidos (o Facturas) asociadas. Una Factura como tal debe tener fecha en que se realizó la factura y el valor total de la compra.
+
+\begin{tcolorbox}
+Tenga en cuenta que todos los atributos de las clases son \textit{obligatorios}. Con esta información puede diseñar los \textit{casos de prueba}.
+\end{tcolorbox}
+
+
+
+
+
+
+
+\section{Requerimientos de la Arquitectura de Software}
+
+
+
+Esta aplicación debe de ser construida bajo los siguientes parámetros arquitectónicos:
+
+\begin{enumerate}
+    \item Los  componentes para separar responsabilidades (Modelo, Test).
+    \item Utilicen el concepto  de \textit{Módulos y NameSpace}.
+    \item Cada \textit{Clase} debe de estar en un archivo separado dentro del \textit{Componente} de \textit{Modelo}.
+\end{enumerate}
+
+  
+
+
+
+\section{¿Cómo realizo la entrega?}
+
+\begin{enumerate}
+    \item Usted debe de entregar el código fuente en su repositorio de \textit{github}. 
+    
+    \item Pantallazos donde se corrobore que las pruebas unitarias han pasado.
+
+    \item Pantallazos donde se corrobore el uso del \textbf{debug}. En estas imagenes de debe de observar la composición del objeto. Es decir, se envidencia que el objeto $x$ tiene \textit{asociado n insntacias} del objeto $y$. Lo mismo con la herencia.
+    
+    \item Realizar el Diagrama de Clases y Diagrama de Componentes.
+\end{enumerate}
+
+
+
+
+\section{Solución}
+
+\subsection{Estructura del proyecto}
+El proyecto lo organizamos en dos componentes (paquetes de Python): \texttt{modelo}, donde va cada clase en su propio archivo, y \texttt{tests}, donde van las pruebas unitarias. Cada carpeta tiene un archivo \texttt{\_\_init\_\_.py}, que es lo que hace que Python la reconozca como un módulo con su propio \textit{namespace}. Por eso en las pruebas importamos así: \texttt{from modelo.cliente import Cliente}.
+
+\begin{center}
+\begin{minipage}{0.6\textwidth}
+\begin{verbatim}
+tienda_agricola/
+|-- modelo/
+|   |-- __init__.py
+|   |-- producto_control.py
+|   |-- control_plagas.py
+|   |-- control_fertilizantes.py
+|   |-- antibiotico.py
+|   |-- factura.py
+|   |-- cliente.py
+|-- tests/
+|   |-- __init__.py
+|   |-- test_productos.py
+|   |-- test_factura.py
+|   |-- test_cliente.py
+|-- main.py
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+El código fuente está en el repositorio: \url{https://github.com/USUARIO/tienda_agricola} % <-- CAMBIAR por el link real
+
+\subsection{Relaciones entre las clases}
+\sloppy
+\begin{itemize}
+    \item \textbf{Herencia:} \texttt{ControlPlagas} y \texttt{ControlFertilizantes} \textit{son un tipo de} \texttt{ProductoControl}, entonces heredan de esa clase. Los atributos comunes (registro ICA, nombre, frecuencia de aplicación y valor) quedan en la clase padre y cada hija solo agrega lo suyo: el periodo de carencia y la fecha de la última aplicación. En el constructor de las hijas se usa \texttt{super().\_\_init\_\_(...)} para no repetir código.
+    \item \textbf{Asociación Cliente -- Factura:} un cliente tiene un historial con muchas facturas (1 a 0..*). Esto se hace con una lista \texttt{facturas} dentro de \texttt{Cliente} y el método \texttt{agregar\_factura}.
+    \item \textbf{Agregación Factura -- Productos:} una factura está compuesta por los productos que se compran. Se guardan en la lista \texttt{productos}. Los productos existen aunque no estén en una factura, por eso es agregación (rombo vacío).
+    \item El \texttt{Antibiotico} no hereda de \texttt{ProductoControl} porque no es un producto de control (no tiene registro ICA ni frecuencia). Las dos clases tienen el método \texttt{obtener\_precio()}, así la factura puede sumar el total sin importar qué tipo de producto sea.
+\end{itemize}
+
+Como todos los atributos son obligatorios, en cada constructor se valida que no lleguen vacíos y si llegan mal se lanza un \texttt{ValueError}. En el antibiótico también se valida que la dosis esté entre 400 y 600 Kg y que el animal sea Bovinos, Caprinos o Porcinos.
+
+\subsection{Código del componente Modelo}
+\codigo{code_producto_control.png}
+\codigo{code_control_plagas.png}
+\codigo{code_control_fertilizantes.png}
+\codigo{code_antibiotico.png}
+\codigo{code_factura.png}
+\codigo{code_cliente.png}
+\codigo{code_modelo_init.png}
+
+\subsection{Casos de prueba}
+Con los requerimientos diseñamos estos casos de prueba:
+
+\begin{center}
+\begin{tabular}{|p{4.2cm}|p{6.2cm}|p{3.6cm}|}
+\hline
+\textbf{Clase} & \textbf{Caso} & \textbf{Resultado esperado} \\ \hline
+ControlPlagas & Crear con todos los datos & Se crea el objeto \\ \hline
+ControlPlagas & Verificar que es un ProductoControl & \texttt{isinstance} es verdadero \\ \hline
+ControlPlagas & Sin periodo de carencia o sin registro ICA & ValueError \\ \hline
+ControlFertilizantes & Crear con fecha de última aplicación & Se crea el objeto \\ \hline
+ControlFertilizantes & Sin fecha o con valor negativo & ValueError \\ \hline
+Antibiotico & Crear con dosis 500 y Bovinos & Se crea el objeto \\ \hline
+Antibiotico & Dosis de 300 o de 700 & ValueError \\ \hline
+Antibiotico & Animal ``Gallinas'' o sin nombre & ValueError \\ \hline
+Factura & Factura nueva & 0 productos y total 0 \\ \hline
+Factura & Agregar 3 productos & total = 175000 \\ \hline
+Factura & Sin fecha o producto vacío & ValueError \\ \hline
+Cliente & Agregar 2 facturas & historial con 2 facturas \\ \hline
+Cliente & Sin nombre o sin cédula & ValueError \\ \hline
+\end{tabular}
+\end{center}
+
+En total son 22 pruebas, hechas con la librería \texttt{unittest}.
+
+\codigo{code_test_productos_1.png}
+\codigo{code_test_productos_2.png}
+\codigo{code_test_factura.png}
+\codigo{code_test_cliente.png}
+
+\subsection{Programa de ejemplo para el debug}
+Para el debug hicimos un \texttt{main.py} donde se crea un cliente con dos facturas y cada factura con varios productos. Pusimos el punto de interrupción (\textit{breakpoint}) en la línea del \texttt{print} para ver cómo quedan armados los objetos.
+
+\codigo{code_main.png}
+
+\section{Evidencias}
+
+\subsection{Diagrama de Clases}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{diagrama_clases.png}
+\end{center}
+
+\subsection{Diagrama de Componentes}
+\begin{center}
+\includegraphics[width=\textwidth]{diagrama_componentes.png}
+\end{center}
+
+
+\subsection{Pantallazos Pruebas Unitarias}
+Las pruebas se corrieron desde la terminal de VS Code con el comando \texttt{python -m unittest discover -s tests -t . -v} y también desde la pestaña \textit{Testing}. Las 22 pruebas pasaron.
+
+\evidencia{pruebas_terminal.png}{pantallazo de la terminal con las 22 pruebas en OK}
+
+\vspace{0.5cm}
+\evidencia{pruebas_testing.png}{pantallazo de la pestaña Testing con todas las pruebas en verde}
+
+\subsection{Pantallazos Debug}
+En el primer pantallazo se ve la \textbf{asociación}: el objeto \texttt{cliente} tiene en su lista \texttt{facturas} 2 instancias de \texttt{Factura}, y la primera factura tiene en \texttt{productos} 3 instancias (un control de plagas, un fertilizante y un antibiótico).
+
+\evidencia{debug_asociacion.png}{debug con cliente > facturas > productos desplegado}
+
+\vspace{0.5cm}
+En el segundo se ve la \textbf{herencia}: el objeto \texttt{plaga} es de tipo \texttt{ControlPlagas}, pero tiene los atributos \texttt{registro\_ica}, \texttt{nombre}, \texttt{frecuencia\_aplicacion} y \texttt{valor} que vienen de \texttt{ProductoControl}, además de su propio \texttt{periodo\_carencia}.
+
+\evidencia{debug_herencia.png}{debug con el objeto plaga (o fertilizante) desplegado}
+
+
+\end{document}

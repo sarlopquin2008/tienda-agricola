@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# archivos temporales de LaTeX
+*.aux
+*.log
+*.out

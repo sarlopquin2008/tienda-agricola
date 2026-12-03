@@ -1,0 +1,62 @@
+digraph G {
+  graph [rankdir=BT, splines=ortho, nodesep=0.7, ranksep=0.9, bgcolor="white", pad=0.3];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#333333"];
+
+  ProductoControl [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#6C8EBF" BGCOLOR="#FFFFFF">
+   <TR><TD BGCOLOR="#DAE8FC"><B>ProductoControl</B></TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ registro_ica: str<BR/>+ nombre: str<BR/>+ frecuencia_aplicacion: int<BR/>+ valor: float</TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT" SIDES="T" BORDER="1">+ obtener_precio(): float</TD></TR>
+  </TABLE>>];
+
+  ControlPlagas [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#82B366" BGCOLOR="#FFFFFF">
+   <TR><TD BGCOLOR="#D5E8D4"><B>ControlPlagas</B></TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ periodo_carencia: int</TD></TR>
+   <TR><TD ALIGN="LEFT" SIDES="T" BORDER="1"> </TD></TR>
+  </TABLE>>];
+
+  ControlFertilizantes [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#82B366" BGCOLOR="#FFFFFF">
+   <TR><TD BGCOLOR="#D5E8D4"><B>ControlFertilizantes</B></TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ fecha_ultima_aplicacion: str</TD></TR>
+   <TR><TD ALIGN="LEFT" SIDES="T" BORDER="1"> </TD></TR>
+  </TABLE>>];
+
+  Antibiotico [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#D6B656" BGCOLOR="#FFFFFF">
+   <TR><TD BGCOLOR="#FFF2CC"><B>Antibiotico</B></TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ TIPOS_ANIMAL: list<BR/>+ nombre: str<BR/>+ dosis: int  (400 - 600 Kg)<BR/>+ tipo_animal: str<BR/>+ precio: float</TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT" SIDES="T" BORDER="1">+ obtener_precio(): float</TD></TR>
+  </TABLE>>];
+
+  Factura [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#9673A6" BGCOLOR="#FFFFFF">
+   <TR><TD BGCOLOR="#E1D5E7"><B>Factura</B></TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ fecha: str<BR/>+ valor_total: float<BR/>+ productos: list</TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT" SIDES="T" BORDER="1">+ agregar_producto(producto)<BR/>+ calcular_total(): float</TD></TR>
+  </TABLE>>];
+
+  Cliente [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#B85450" BGCOLOR="#FFFFFF">
+   <TR><TD BGCOLOR="#F8CECC"><B>Cliente</B></TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT">+ nombre: str<BR/>+ cedula: str<BR/>+ facturas: list</TD></TR>
+   <TR><TD ALIGN="LEFT" BALIGN="LEFT" SIDES="T" BORDER="1">+ agregar_factura(factura)</TD></TR>
+  </TABLE>>];
+
+  { rank=same; ControlPlagas; ControlFertilizantes; }
+  { rank=same; ProductoControl; Antibiotico; }
+  { rank=same; Factura; }
+
+  // Herencia (flecha con triángulo vacío)
+  ControlPlagas -> ProductoControl [arrowhead=onormal, arrowsize=1.3];
+  ControlFertilizantes -> ProductoControl [arrowhead=onormal, arrowsize=1.3];
+
+  // Agregación: la factura contiene productos
+  ProductoControl -> Factura [arrowhead=odiamond, arrowsize=1.3, xlabel="  contiene  0..*  "];
+  Antibiotico -> Factura [arrowhead=odiamond, arrowsize=1.3, xlabel="  contiene  0..*  "];
+
+  // Asociación cliente - facturas
+  Factura -> Cliente [arrowhead=none, xlabel="  1  tiene  0..*  "];
+}
