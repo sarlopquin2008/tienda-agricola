@@ -177,7 +177,7 @@ El proyecto lo organizamos en dos componentes (paquetes de Python): \texttt{mode
 \begin{center}
 \begin{minipage}{0.6\textwidth}
 \begin{verbatim}
-tienda_agricola/
+tienda-agricola/
 |-- modelo/
 |   |-- __init__.py
 |   |-- producto_control.py
@@ -196,7 +196,7 @@ tienda_agricola/
 \end{minipage}
 \end{center}
 
-El código fuente está en el repositorio: \url{https://github.com/USUARIO/tienda_agricola} % <-- CAMBIAR por el link real
+El código fuente está en el repositorio: \url{https://github.com/sarlopquin2008/tienda-agricola}
 
 \subsection{Relaciones entre las clases}
 \sloppy
@@ -275,9 +275,9 @@ Las pruebas se corrieron desde la terminal de VS Code con el comando \texttt{pyt
 \evidencia{pruebas_testing.png}{pantallazo de la pestaña Testing con todas las pruebas en verde}
 
 \subsection{Pantallazos Debug}
-En el primer pantallazo se ve la \textbf{asociación}: el objeto \texttt{cliente} tiene en su lista \texttt{facturas} 2 instancias de \texttt{Factura}, y la primera factura tiene en \texttt{productos} 3 instancias (un control de plagas, un fertilizante y un antibiótico).
+En el primer pantallazo se ve la \textbf{asociación}: el objeto \texttt{cliente} tiene en su lista \texttt{facturas} 2 instancias de \texttt{Factura} (las posiciones 0 y 1, y \texttt{len() = 2}). En la terminal también se ve que la primera factura tiene 3 productos y la segunda 2.
 
-\evidencia{debug_asociacion.png}{debug con cliente > facturas > productos desplegado}
+\evidencia{debug_asociacion.png}{debug con cliente > facturas desplegado}
 
 \vspace{0.5cm}
 En el segundo se ve la \textbf{herencia}: el objeto \texttt{plaga} es de tipo \texttt{ControlPlagas}, pero tiene los atributos \texttt{registro\_ica}, \texttt{nombre}, \texttt{frecuencia\_aplicacion} y \texttt{valor} que vienen de \texttt{ProductoControl}, además de su propio \texttt{periodo\_carencia}.

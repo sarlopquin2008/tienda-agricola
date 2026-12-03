@@ -1,36 +1,22 @@
-# Tienda Agrícola - Herencia y Relaciones (POO)
+# tienda-agricola
 
-Sistema de facturación para una tienda agrícola en Python.
+Proyecto de Programación Orientada a Objetos - UTP
+Tema: Herencia y Relaciones
 
-**Integrante:** Sara Lopez Quintero
-**Docente:** Alejandro Rodas Vásquez - Universidad Tecnológica de Pereira
+Hecho por: Sara Lopez Quintero
+Profesor: Alejandro Rodas Vásquez
 
-## Estructura
+Es un sistema de facturación para una tienda agrícola que vende productos de control (control de plagas y fertilizantes) y antibióticos para animales. Cada cliente puede tener varias facturas y cada factura tiene varios productos.
 
-```
-tienda_agricola/
-├── modelo/                    # Componente Modelo (una clase por archivo)
-│   ├── producto_control.py    # Clase padre
-│   ├── control_plagas.py      # Hereda de ProductoControl
-│   ├── control_fertilizantes.py
-│   ├── antibiotico.py
-│   ├── factura.py
-│   └── cliente.py
-├── tests/                     # Componente Test (pruebas unitarias)
-│   ├── test_productos.py
-│   ├── test_factura.py
-│   └── test_cliente.py
-└── main.py                    # Programa de ejemplo para hacer debug
-```
+## Carpetas
 
-## Cómo correr las pruebas
+- `modelo`: las clases, cada una en su archivo
+- `tests`: las pruebas unitarias
+- `informe`: el documento en LaTeX con los diagramas y los pantallazos
+- `main.py`: ejemplo que usé para hacer el debug
+
+## Para correr las pruebas
 
 ```
 python -m unittest discover -s tests -t . -v
-```
-
-## Cómo correr el programa
-
-```
-python main.py
 ```
